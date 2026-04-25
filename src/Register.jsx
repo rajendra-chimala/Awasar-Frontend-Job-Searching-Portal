@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import axios from 'axios';
-import { Link } from 'react-router-dom';
-const baseURL = "https://awasar.onrender.com";
+import {useNavigate, Link } from 'react-router-dom';
+const baseURL = import.meta.env.VITE_BASE_URL || "http://localhost:5000";
 
 const Register = () => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -43,6 +44,7 @@ const Register = () => {
       setLoading(true);
       const res = await axios.post(`${baseURL}/api/register`, data);
       alert('User registered successfully!');
+      navigate('/login');
       console.log(res.data);
     } catch (err) {
       console.error(err);

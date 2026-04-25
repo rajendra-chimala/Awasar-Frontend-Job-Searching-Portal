@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 
-const baseURL = "https://awasar.onrender.com";
+const baseURL = import.meta.env.VITE_BASE_URL || "http://localhost:5000";
 
 const CompanyLogin = () => {
   const navigate = useNavigate();
@@ -11,6 +11,14 @@ const CompanyLogin = () => {
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
+
+  React.useEffect(() => {
+    const token = localStorage.getItem("CompanyToken");
+    const companyId = localStorage.getItem("CompanyId");
+    if (token && companyId) {
+      navigate("/company", { replace: true });
+    }
+  }, [navigate]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

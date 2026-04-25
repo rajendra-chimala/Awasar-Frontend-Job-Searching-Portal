@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link, useNavigate } from 'react-router-dom';
 
-const baseURL = "https://awasar.onrender.com"
+const baseURL = import.meta.env.VITE_BASE_URL || "http://localhost:5000";
 
 const CompanyHeader = () => {
     const navigate = useNavigate();

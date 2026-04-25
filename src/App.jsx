@@ -13,6 +13,10 @@ import CompanyLogin from "./CompanyLogin";
 import CompanyHome from "./CompanyHome";
 import ApplicationPage from "./ApplicationPage";
 import About from "./About";
+import AdminLogin from "./Components/AdminLogin";
+import AdminDashboard from "./Components/AdminDashboard";
+import ContactPage from "./ContactPage";
+import AboutPage from "./aboutPage";
 
 
 function App() {
@@ -30,7 +34,11 @@ function App() {
           <Route path="/login-company" element={<CompanyLogin/>}/>
           <Route path="/company" element={<CompanyHome/>}/>
           <Route path="/applicatnts/:id" element={<ApplicationPage/>} />
-          <Route path="/about" element={<About/>}/>
+          <Route path="/about" element={<AboutPage/>}/>
+          <Route path="/admin/login" element={<AdminLogin/>} />
+          <Route path="/admin" element={<AdminDashboard/>} />
+          <Route path="/contact" element={<ContactPage/>} />
+
         </Routes>
       </BrowserRouter>
     </>

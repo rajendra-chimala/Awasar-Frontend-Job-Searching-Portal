@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 
-const baseURL = "https://awasar.onrender.com";
+const baseURL = import.meta.env.VITE_BASE_URL || "http://localhost:5000";
 
 // Reusable Apply Button
 const ApplyButton = ({ jobId }) => {
@@ -12,16 +12,20 @@ const ApplyButton = ({ jobId }) => {
     const token = localStorage.getItem("authToken");
     
     
-
+    
     if (!token) {
       navigate("/login");
       return;
     }
 
+    
+
     try {
+    
       const response = await axios.post(
-        `https://awasar.onrender.com/api/applications`,
-        { jobId:jobId },
+        `${baseURL}/api/applications`,
+        { jobId: jobId ,
+        jobTitle: "" }, 
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -29,9 +33,11 @@ const ApplyButton = ({ jobId }) => {
         }
       );
       alert("Applied successfully!");
+      // redirect to applications page or show success message
+      navigate("/profile");
     } catch (error) {
       console.error("Application error:", error);
-      alert("Failed to apply.");
+      alert(error.response?.data?.message || "Failed to apply.");
     }
   };
 
@@ -45,6 +51,13 @@ const ApplyButton = ({ jobId }) => {
   );
 };
 
+const checkJobActive = (deadline) => {
+  if (!deadline) return true;
+  const currentDate = new Date();
+  return new Date(deadline) >= currentDate;
+};
+
+
 const JobDetailsPage = () => {
   const { id } = useParams();
   const [job, setJob] = useState(null);
@@ -54,7 +67,7 @@ const JobDetailsPage = () => {
   useEffect(() => {
     const fetchJob = async () => {
       try {
-        const res = await axios.get(`${baseURL}/api/jobs/job/${id}`);
+        const res = await axios.get(`${baseURL}/api/jobs/get-job/${id}`);
         setJob(res.data);
         console.log(res.data);
       } catch (err) {
@@ -140,9 +153,21 @@ const JobDetailsPage = () => {
         </div>
       )}
 
+      <div className="border-t my-6">
+          <p className="text-sm text-gray-500">Application Deadline: {job.deadline ? new Date(job.deadline).toLocaleDateString() : "N/A"}</p>
+      </div>
+
       {/* Apply Button */}
       <div className="mt-8">
-        <ApplyButton jobId={job._id} />
+        {
+          checkJobActive(job.deadline) ? (
+            <ApplyButton jobId={job._id} />
+          ) : (
+            <p className="text-red-500 font-medium">This job posting has expired.</p>
+          )
+        }
+        {/* <ApplyButton jobId={job._id} /> */}
+
       </div>
     </div>
   );
