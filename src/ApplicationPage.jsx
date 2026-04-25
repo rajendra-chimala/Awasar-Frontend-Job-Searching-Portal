@@ -2,8 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom'; // or useParams if you're using route params
 import CompanyHeader from './Components/CompanyHeader';
 import axios from 'axios';
+import { FaRegArrowAltCircleLeft } from "react-icons/fa";
 
-const baseURL = "https://awasar.onrender.com"
+
+const baseURL = import.meta.env.VITE_BASE_URL || "http://localhost:5000";
 
 const ApplicationPage = () => {
 
@@ -38,7 +40,13 @@ const ApplicationPage = () => {
       <CompanyHeader />
 
       <div className="p-4">
+        <div className=' flex justify-between items-center'>
         <h2 className="text-xl font-bold mb-4">Applicants for Job ID: {id}</h2>
+
+        <div className='flex items-center'><a href='/company' className="text-blue-600 flex items-center mb-4 border-2 border-blue-600 px-3 py-1 rounded gap-3">
+          <FaRegArrowAltCircleLeft /> <span>Dashboard</span>
+        </a></div>
+        </div>
 
         {loading ? (
           <p>Loading applications...</p>

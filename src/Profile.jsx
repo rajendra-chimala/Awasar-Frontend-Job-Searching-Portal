@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 
-const baseURL = "https://awasar.onrender.com";
+const baseURL = import.meta.env.VITE_BASE_URL || "http://localhost:5000";
 
 const Profile = () => {
   const [user, setUser] = useState(null);
@@ -10,6 +10,7 @@ const Profile = () => {
   const [profileFile, setProfileFile] = useState(null);
   const [cvFile, setCvFile] = useState(null);
   const [applications, setApplications] = useState([]);
+  const [jobTitle, setJobTitle] = useState('');
 
   const id = localStorage.getItem('userId');
 
@@ -25,6 +26,7 @@ const Profile = () => {
           });
         })
         .catch(err => console.error('Failed to load profile:', err));
+
 
       axios.get(`${baseURL}/api/applications/get-applications-by-job/${id}`)
         .then(res => setApplications(res.data))
@@ -59,6 +61,12 @@ const Profile = () => {
     }
   };
 
+  const getJobTitle = (id) => {
+    axios.get(`${baseURL}/api/jobs/${id}`)
+      .then(res => setJobTitle(res.data.jobTitle))
+      .catch(err => console.error('Failed to fetch job title:', err));
+  }
+
   if (!user) return <p className="p-4">Loading profile...</p>;
 
   return (
@@ -85,7 +93,7 @@ const Profile = () => {
               <p className="text-sm text-gray-600">{user.phone}</p>
               {user.cvUrl && (
                 <a
-                  href={`${baseURL+user.cvUrl}`}
+                  href={`${baseURL + user.cvUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-600 underline text-sm"
@@ -171,13 +179,13 @@ const Profile = () => {
           <ul className="space-y-3">
             {applications.map((app) => (
               <li key={app._id} className="border rounded p-4">
-               {console.log(app)}
-                {/* <p className='font-medium'>Job Title : {app.jobTitle}</p> */}
+                {console.log(app)}
+                <p className='font-medium'>Job Title : {app.jobTitle || 'N/A'}</p>
                 <p className="font-medium">Company: {app.recruiterId?.companyName || 'N/A'}</p>
                 <p>Status: <span className="capitalize">{app.status}</span></p>
                 <p>Applied At: {new Date(app.appliedAt).toLocaleDateString()}</p>
                 <a
-                  href={`${baseURL+app.cvUrl}`}
+                  href={`${baseURL + app.cvUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-blue-600 underline text-sm"
